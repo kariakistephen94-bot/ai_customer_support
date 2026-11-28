@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+/* ---------- Theme tokens (light is the default) ---------- */
+:root {
+  --background: #f4f2ed;
+  --surface: #ffffff;
+  --foreground: #16181d;
+  --soft: #3f444e;
+  --muted: #7a7f8a;
+  --border: #e7e3d9;
+  --brand: #0f6b5c;
+  --brand-ink: #ffffff;
+  --brand-soft: #e1efea;
+  --raised: #f7f5f0;
+  --raised-2: #eeeae1;
+  --pos: #0f7a4f;
+  --neg: #be123c;
+  --warn: #b45309;
+  --sidebar: #fbfaf7;
+  --shadow: 0 1px 0 rgba(30, 28, 20, 0.03), 0 12px 28px -18px rgba(60, 50, 20, 0.22);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --background: #0b0e13;
+  --surface: #141922;
+  --foreground: #eceff4;
+  --soft: #b6bdc9;
+  --muted: #7d8696;
+  --border: #232b37;
+  --brand: #3dd9b4;
+  --brand-ink: #04201a;
+  --brand-soft: rgba(61, 217, 180, 0.14);
+  --raised: #1a202b;
+  --raised-2: #222a37;
+  --pos: #4ade80;
+  --neg: #fb7185;
+  --warn: #fbbf24;
+  --sidebar: #10141b;
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.03), 0 16px 32px -20px rgba(0, 0, 0, 0.8);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-soft: var(--soft);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-raised: var(--raised);
+  --color-raised-2: var(--raised-2);
+  --color-pos: var(--pos);
+  --color-neg: var(--neg);
+  --color-warn: var(--warn);
+  --color-sidebar: var(--sidebar);
+  --font-sans: var(--font-geist);
+  --font-serif: var(--font-serif);
+}
+
+html { background: var(--background); }
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.display {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tile {
+  background: var(--raised);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: background 0.15s, border-color 0.15s;
+}
+.tile:hover { background: var(--raised-2); }
+
+.scroll-thin::-webkit-scrollbar { width: 6px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: var(--border); border-radius: 6px; }
+
+@keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.pulse-dot { animation: pulse-dot 1.8s ease-in-out infinite; }
+
+/* ---------- Automation hub ---------- */
+.hub-node {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+.hub-dot {
+  position: absolute; top: 50%;
+  width: 9px; height: 9px; margin-top: -4.5px;
+  border-radius: 50%;
+  background: var(--brand);
+  box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px var(--border);
+  z-index: 1;
+}
+.hub-line, .hub-flow {
+  fill: none;
+  stroke: var(--brand);
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+}
+.hub-line { stroke-width: 1.25; opacity: 0.28; }
+.hub-flow {
+  stroke-width: 2.25;
+  stroke-dasharray: 22 230;
+  animation: hub-flow 3.6s linear infinite;
+}
+@keyframes hub-flow { from { stroke-dashoffset: 252; } to { stroke-dashoffset: 0; } }
+
+/* ---------- Nova avatar ---------- */
+.nova-ring {
+  position: absolute; inset: 0; border-radius: 50%;
+  border: 1.5px solid var(--brand);
+  opacity: 0.25;
+  transition: transform 90ms linear, opacity 90ms linear;
+}
+.nova-arc {
+  position: absolute; inset: -9px; border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: var(--brand);
+  border-right-color: color-mix(in srgb, var(--brand) 40%, transparent);
+  animation: nova-spin 8s linear infinite;
+}
+@keyframes nova-spin { to { transform: rotate(360deg); } }
+
+.nova-jaw {
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0, transparent var(--lip), #000 calc(var(--lip) + 0.6%)),
+    radial-gradient(ellipse 17% 21% at 50% calc(var(--lip) + 7%), #000 55%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent 0, transparent var(--lip), #000 calc(var(--lip) + 0.6%)),
+    radial-gradient(ellipse 17% 21% at 50% calc(var(--lip) + 7%), #000 55%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.mic-wave span {
+  display: block; width: 3px; border-radius: 3px; background: var(--brand);
+  transition: height 90ms linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hub-flow, .nova-arc, .pulse-dot { animation: none; }
+}
